@@ -67,7 +67,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri -- build --no-bundle
 ```
 
-The portable v0.1.0 release sets Tauri’s `app.appDirectoriesOverride` to `./app-data`. A standard source build uses the default application data directory. The internal identifier `app.stash.desktop` preserves compatibility with earlier builds.
+The portable v0.1.1 release sets Tauri’s `app.appDirectoriesOverride` to `./app-data`. A standard source build uses the default application data directory. The internal identifier `app.stash.desktop` preserves compatibility with earlier builds.
 
 </details>
 

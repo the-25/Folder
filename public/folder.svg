@@ -1,15 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="back" x2="0" y2="1">
-      <stop stop-color="#ff855d"/><stop offset="1" stop-color="#b42c22"/>
+    <linearGradient id="red" x2="0.15" y2="1">
+      <stop stop-color="#FFB678" />
+      <stop offset="1" stop-color="#F63D1C" />
     </linearGradient>
-    <linearGradient id="face" x2=".2" y2="1">
-      <stop stop-color="#ffa17a"/><stop offset="1" stop-color="#fa593b"/>
+    <linearGradient id="peach" x2="0.15" y2="1">
+      <stop stop-color="#FF9974" />
+      <stop offset="1" stop-color="#F55233" />
+    </linearGradient>
+    <linearGradient id="milk" x2="0.15" y2="1">
+      <stop stop-color="#FFFAEF" />
+      <stop offset="1" stop-color="#FFDEBE" />
     </linearGradient>
   </defs>
-  <path fill="url(#back)" d="M6 32Q6 17 21 17h22q7 0 12 6l6 7h46q15 0 15 15v49q0 17-17 17H23Q6 111 6 94Z"/>
-  <rect x="17" y="36" width="89" height="56" rx="8" transform="rotate(-8 61 64)" fill="#292928"/>
-  <rect x="22" y="43" width="89" height="52" rx="7" transform="rotate(-4 66 69)" fill="#fff6df"/>
-  <path fill="url(#face)" d="M4 65q-1-12 11-12h98q12 0 11 12l-4 32q-2 15-17 15H25Q10 112 8 97Z"/>
-  <path fill="none" stroke="#48251f" stroke-width="6" stroke-linecap="round" d="M53 77h26M49 88h19"/>
+  <rect x="8" y="8" rx="29" width="112" height="112" fill="url(#red)" />
+  <path d="M8 44h39c12 0 13-13 25-13h48v60q0 29-29 29H37Q8 120 8 91Z" fill="#a83016" opacity=".4" />
+  <path d="M8 46h39c12 0 13-13 25-13h48v58q0 29-29 29H37Q8 120 8 91Z" fill="url(#peach)" />
+  <path d="M72 33h48v58q0 29-29 29H67L55 79l12-5Z" fill="url(#milk)" />
+  <path d="M72 34l-5 40-12 5 12 40" stroke="#b73521" stroke-width="1.5" opacity=".22" fill="none" />
+  <path d="M36 61v9m54-12v9M36 87q29 20 56-4" fill="none" stroke="#462323" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
