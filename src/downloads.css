@@ -1,0 +1,12 @@
+.save-status {
+  position:fixed; inset:auto 0 24px; margin:auto; max-width:min(600px,85vw); padding:12px 20px;
+  background:var(--ink); color:var(--paper); border:0; border-radius:14px; pointer-events:none;
+  box-shadow:0 8px 36px #0002; font-size:14px; overflow-wrap:anywhere;
+}
+.save-status progress { display:block; margin-top:9px; width:100%; height:6px; accent-color:var(--accent) }
+.download-settings { margin-top:16px }
+.download-settings>div { display:flex; align-items:center }
+.download-settings button:first-child { margin-left:auto; font-size:13px }
+.download-settings button:hover { background:var(--line) }
+.download-settings small { display:block; color:var(--muted); overflow-wrap:anywhere; max-height:54px; overflow:auto }
+@media(prefers-reduced-motion:no-preference) { .save-status:popover-open { animation:appear .17s ease-out } }

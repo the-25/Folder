@@ -1,0 +1,105 @@
+.quick-panel {
+  --q-base:#faf8f3; --q-field:#fffefa; --q-text:#252623; --q-coral:#ff8465;
+  --q-sub:#6b6963; --q-highlight:#c14426; --q-border:#302e221e;
+  position:relative; isolation:isolate; overflow:hidden; border-radius:24px;
+  width:100%; padding:17px 22px 21px; color:var(--q-text); color-scheme:light;
+  background:color-mix(in srgb,var(--q-base) calc(var(--q-alpha)*100%),transparent);
+  font:15px/1.4 'Segoe UI',system-ui,sans-serif; user-select:none;
+}
+.quick-panel.q-night {
+  --q-base:#252725; --q-field:#171916; --q-text:#fffefa; --q-sub:#cbc9c4;
+  --q-highlight:#ff9173; --q-border:#fffefa2e; color-scheme:dark;
+}
+.quick-panel::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  border:1px solid var(--q-border); box-shadow:inset 0 1px #ffffff13;
+}
+.quick-panel[data-drag=true]::after { border:3px solid var(--q-coral) }
+.quick-panel .q-wall,.quick-panel .q-wash { position:absolute; inset:0; z-index:-1; pointer-events:none }
+.quick-panel .q-wall { inset:calc(-1.6 * var(--q-blur)) }
+.quick-panel .q-wash { background:var(--q-base); opacity:var(--q-alpha) }
+.quick-panel .q-wall+.q-wash {
+  background:linear-gradient(var(--q-base),color-mix(in srgb,var(--q-base) 76%,transparent) 65%);
+  opacity:calc(.35 + .54 * var(--q-alpha));
+}
+.quick-panel button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; color:inherit;
+  font:inherit; cursor:pointer; background:transparent; padding:0; -webkit-app-region:no-drag;
+}
+.quick-panel :focus-visible { outline:2px solid var(--q-highlight); outline-offset:2px }
+.quick-panel .q-top { display:flex; align-items:center; gap:5px; margin:0 0 15px; cursor:move }
+.quick-panel .q-top .q-library {
+  padding:0 11px 0 4px; height:34px; border-radius:18px; margin-right:auto; font-size:13px; font-weight:600;
+  border:1px solid var(--q-border); background:color-mix(in srgb,var(--q-field) 55%,transparent);
+}
+.q-library svg:first-child {
+  width:24px; height:24px; padding:4px; border-radius:50%;
+  background:color-mix(in srgb,var(--q-coral) 20%,transparent); color:var(--q-highlight)
+}
+.q-library svg:last-child { color:var(--q-sub) }
+.quick-panel .q-tool { width:32px; height:32px; border-radius:10px; color:var(--q-sub); flex:none }
+.quick-panel .q-tool:hover,.quick-panel .q-library:hover {
+  background:color-mix(in srgb,var(--q-text) 9%,transparent); color:var(--q-text);
+}
+.quick-panel .q-composer {
+  display:flex; align-items:center; gap:10px; min-height:68px; padding:11px 12px;
+  border:1px solid var(--q-border); border-radius:16px; background:var(--q-field);
+  box-shadow:0 3px 12px #16191907;
+}
+.quick-panel.q-glass .q-composer {
+  background:color-mix(in srgb,var(--q-field) calc(42% + 51% * var(--q-alpha)),transparent);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+.quick-panel .q-composer:focus-within { border-color:color-mix(in srgb,var(--q-highlight) 48%,var(--q-border)); box-shadow:0 0 0 3px color-mix(in srgb,var(--q-highlight) 7%,transparent) }
+.quick-panel textarea {
+  flex:1; min-width:0; margin:0; padding:0; resize:none; background:transparent; border:none;
+  color:inherit; caret-color:var(--q-highlight); font:17px/24px 'Segoe UI',sans-serif;
+  scrollbar-width:thin; user-select:text;
+}
+.quick-panel textarea:focus-visible { outline:none }
+.quick-panel textarea::placeholder { color:var(--q-sub); opacity:.95 }
+.quick-panel .q-save {
+  min-width:114px; height:40px; border-radius:11px; padding:0 14px; color:#281c18;
+  background:var(--q-coral); font-weight:600; font-size:14px; flex:none;
+}
+.quick-panel .q-save:disabled { cursor:default; opacity:.88 }
+.quick-panel .q-save:not(:disabled):hover { background:#ff977d }
+.q-attached { display:flex; gap:8px; padding:12px 4px 0; font-size:13px }
+.q-error { padding:12px 4px 0; font-size:14px; font-weight:600; color:var(--q-highlight) }
+.quick-panel .q-recent { margin-top:21px }
+.quick-panel .q-recent h2 { font:600 13px/18px 'Segoe UI',sans-serif; color:var(--q-sub); margin:0 5px 7px }
+.quick-panel .q-row {
+  justify-content:flex-start; gap:13px; padding:7px 9px; min-height:55px; width:100%;
+  border-radius:13px; text-align:left; display:flex;
+}
+.quick-panel .q-row:hover,.quick-panel .q-row:focus-visible {
+  background:color-mix(in srgb,var(--q-text) 9%,transparent); box-shadow:inset 3px 0 var(--q-coral);
+}
+.q-row .q-icon {
+  width:39px; height:39px; border-radius:10px; display:grid; place-items:center; position:relative;
+  background:#dce6fa; color:#28549c; overflow:hidden; flex:none; box-shadow:inset 0 0 0 1px #24241e0c;
+}
+.q-icon canvas { position:absolute; inset:0; width:100%; height:100% }
+.q-row .q-link { background:#ec6544; color:white; font:bold 19px Georgia,serif }
+.q-row .q-code { background:#383a49; color:#c1b2ff }
+.q-row .q-note { background:#f4efe1; color:#403f35 }
+.q-row .q-color { background:var(--q-field) }
+.q-title,.q-kind,.q-attached span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.q-title { flex:1; font-size:15px; font-weight:500 }
+.q-kind { color:var(--q-sub); font-size:13px; max-width:32% }
+.q-arrow { opacity:0; margin-left:-29px; color:var(--q-highlight) }
+.q-row:is(:hover,:focus-visible) .q-arrow { opacity:1; margin-left:0 }
+@media(prefers-reduced-motion:no-preference) {
+  .quick-panel button,.quick-panel .q-arrow,.quick-panel .q-library svg { transition:background .16s,color .16s,box-shadow .16s,opacity .16s,margin .16s,transform .16s }
+  .quick-panel .q-library:hover svg:last-child { transform:translate(2px,-2px) }
+  .quick-panel button:not(:disabled):active { transform:scale(.98) }
+  .q-row { animation:q-arrive .22s ease-out }
+  @keyframes q-arrive { from { opacity:0; transform:translateY(-5px) } }
+}
+body:has(.quick-root) { background:transparent; overflow:hidden }
+.quick-root { width:100% }
+.quick-inline { padding:0; border:0; border-radius:24px; background:transparent; width:min(706px,94vw); box-shadow:0 16px 64px #12120f40 }
+.quick-inline::backdrop { background:#14141455; backdrop-filter:blur(8px) }
+.quick-preview { position:fixed; inset:0; display:grid; grid-template-columns:minmax(0,1fr); align-content:center; justify-items:center; z-index:30; background:#18191855; backdrop-filter:blur(7px); padding:16px 381px 16px 16px; pointer-events:none }
+.quick-preview .quick-panel { max-width:706px; box-shadow:0 16px 56px #17191840 }
+@media(max-width:900px){.quick-preview .quick-panel {width:135%;transform:scale(.73)}}

@@ -1,0 +1,91 @@
+.card-menu.board-menu {
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  overflow: visible;
+}
+
+.card-menu.board-menu:has(.board-menu-collections) {
+  max-width: min(320px, calc(50vw - 8px));
+}
+
+.board-menu-actions,
+.board-menu-collections {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.board-menu-actions {
+  position: relative;
+  max-height: calc(100vh - 28px);
+}
+
+.card-menu.board-menu .board-menu-actions > button,
+.card-menu.board-menu .board-menu-collections button {
+  min-width: min(192px, 100%);
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.card-menu.board-menu .board-menu-actions > .board-menu-trash { color: var(--accent); }
+.card-menu.board-menu svg { flex: none; }
+.board-menu-chevron { margin-left: auto; }
+.board-menu[data-submenu-side='left'] .board-menu-chevron { rotate: 180deg; }
+.board-menu [data-collection-trigger][aria-expanded='true'] { background: var(--line); }
+.card-menu.board-menu button:focus-visible { outline-offset: -2px; }
+.card-menu.board-menu button[aria-disabled='true'] { opacity: .55; cursor: default; }
+
+.board-menu-collections {
+  position: absolute;
+  width: max-content;
+  min-width: min(192px, calc(50vw - 8px));
+  max-width: min(260px, calc(50vw - 8px));
+  max-height: calc(100vh - 16px);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 30px #16131326;
+}
+
+.board-menu-collections[inert] { visibility: hidden; pointer-events: none; }
+
+.board-menu-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-menu-feedback[role='alert'] { color: var(--accent); }
+
+.card-pin {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  align-self: center;
+  border-radius: 8px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  box-shadow: 0 1px 3px #16131320;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-pin { animation: board-pin-in .22s ease-out; }
+  .board-menu-collections:not([inert]) { animation: board-collections-in .15s ease-out; }
+
+  @keyframes board-pin-in {
+    from { opacity: 0; transform: translateY(3px) scale(.82); }
+  }
+
+  @keyframes board-collections-in {
+    from { opacity: 0; }
+  }
+}

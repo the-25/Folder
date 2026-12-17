@@ -1,0 +1,122 @@
+.stash-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.stash-media.sm-video { min-height: 96px; background: #171816; color: #faf8f3 }
+.stash-media.sm-video:not(.sm-expanded) { aspect-ratio: 16 / 9; max-height: 310px }
+.stash-media video { display: block; width: 100%; height: 100%; object-fit: cover }
+.stash-media:not(.sm-expanded) video { pointer-events: none }
+.stash-media.sm-expanded { height: 100% }
+.stash-media.sm-expanded video { flex: 1; min-height: 0; height: 0; object-fit: contain }
+.stash-media.sm-audio { min-height: 102px; padding: 38px 12px 10px }
+.stash-media.sm-audio.sm-expanded { padding: clamp(12px, 4vh, 34px) 12px }
+.stash-media audio { display: none }
+.sm-audio-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 19vh, 122px);
+  aspect-ratio: 1;
+  border-radius: 32%;
+  margin-bottom: clamp(10px, 4vh, 30px);
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface));
+  color: var(--ink);
+}
+.sm-audio-mark .sm-wave { width: 46%; height: 46%; stroke-width: 1.4 }
+.stash-media .sm-play { position: absolute; color: #faf8f3; fill: currentColor; filter: drop-shadow(0 1px 5px #20211f); pointer-events: none }
+.stash-media .sm-error { padding: 15px; display: grid; gap: 10px; justify-items: center; max-width: 380px; text-align: center; font-size: 13px; line-height: 1.4 }
+.stash-media:has(.sm-error) { aspect-ratio: auto; min-height: 138px }
+.compact .stash-media.sm-video:not(.sm-expanded) { height: 96px }
+
+.sm-controls {
+  --sm-accent: var(--ink);
+  --sm-color: var(--ink);
+  --sm-muted: var(--muted);
+  --sm-panel: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  --sm-track: color-mix(in srgb, var(--ink) 19%, transparent);
+  --sm-toggle-color: var(--surface);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px clamp(7px, 2vw, 16px);
+  width: min(100%, 500px);
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 15px;
+  color: var(--sm-color);
+  background: var(--sm-panel);
+  cursor: default;
+}
+.sv-view:has(.sm-video) { background:var(--paper) }
+.stash-media.sm-expanded.sm-video {
+  container-type:size; display:grid; grid-template-rows:minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr);
+  justify-items:center; background:transparent; padding:14px 18px 12px; gap:12px;
+}
+.stash-media.sm-expanded.sm-video video {
+  height:auto; width:min(100%, calc((100cqh - 60px) * var(--ratio,1.778))); max-height:100%; border-radius:18px;
+  background:#111; box-shadow:0 3px 14px #1716171c;
+}
+.sm-video .sm-controls {
+  width:min(100%,660px); border-radius:28px; padding:7px 16px 7px 8px;
+  background:var(--surface); box-shadow:0 2px 12px #1616170c,0 0 0 1px #7878781a;
+}
+.stash-media.sm-video:fullscreen { background:#101113; padding:0; gap:0 }
+.stash-media.sm-video:fullscreen video { width:100%; height:100%; border-radius:0 }
+.sm-video:fullscreen .sm-controls { margin:8px 0 16px }
+.sm-controls-compact { padding: 7px 8px; gap: 6px; border-radius: 12px }
+.stash-media .sm-controls button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.stash-media .sm-controls button:enabled:hover { background: color-mix(in srgb, var(--sm-color) 10%, transparent) }
+.stash-media .sm-controls .sm-toggle { color: var(--sm-toggle-color); background: var(--sm-accent) }
+.stash-media .sm-controls .sm-toggle:enabled:hover { background: color-mix(in srgb, var(--sm-accent) 90%, var(--sm-toggle-color)) }
+.stash-media .sm-controls button svg { width: 17px; height: 17px; stroke-width: 1.9 }
+.sm-toggle svg { fill: currentColor }
+.stash-media .sm-controls-compact button { width: 28px; height: 28px; border-radius: 50% }
+.stash-media .sm-controls-compact button svg { width: 14px; height: 14px }
+
+.sm-timeline { flex: 1 1 0; min-width: 0 }
+.sm-times { display: flex; justify-content: space-between; gap: 4px; color: var(--sm-muted); font: 500 11px/1.1 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums }
+.sm-controls-compact .sm-times { font-size: 10px }
+.sm-sound { display: flex; align-items: center; gap: 3px }
+.sm-range {
+  --sm-fill: linear-gradient(to right, var(--sm-accent) var(--sm-progress), var(--sm-track) var(--sm-progress));
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.sm-range:disabled { cursor: default; opacity: .55 }
+.sm-volume { width: clamp(34px, 8vw, 76px) }
+.sm-range::-webkit-slider-runnable-track { height: 4px; border-radius: 3px; background: var(--sm-fill) }
+.sm-range::-moz-range-track { height: 4px; border-radius: 3px; background: var(--sm-fill) }
+.sm-range::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; margin-top: -3px; border: 0; border-radius: 50%; background: var(--sm-accent) }
+.sm-range::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--sm-accent) }
+.sm-controls :is(button, input):focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px }
+.sm-player-error { flex: 0 0 100%; color: var(--sm-muted); font-size: 12px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sm-controls button { transition: background-color .14s ease-out }
+}
+
+

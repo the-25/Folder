@@ -1,0 +1,39 @@
+.search-filters { position:relative; flex:none }
+.topbar .search-filters-trigger { position:relative; width:34px; height:34px; padding:0; color:var(--muted) }
+.search-filters-trigger:is(:hover,[aria-expanded=true],[data-active=true]) {
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent)
+}
+.search-filters-trigger[data-active=true]::after {
+  content:""; position:absolute; top:5px; right:5px; width:5px; height:5px;
+  border-radius:50%; background:var(--accent); pointer-events:none
+}
+.search-filters-panel {
+  position:absolute; top:calc(100% + 12px); right:0; z-index:1;
+  width: min(330px,calc(100vw - 32px)); max-height:calc(100vh - 80px); overflow:auto;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px;
+  padding:14px; border:1px solid var(--line); border-radius:15px;
+  color:var(--ink); background:var(--surface); box-shadow:0 12px 34px #13120f26;
+  transform-origin:top right;
+}
+.search-filters-header,.search-filters-footer {
+  grid-column:1/-1; display:flex; align-items:center; justify-content:space-between
+}
+.search-filters-header h2 { margin:0; font-size:15px; font-weight:600 }
+.topbar .search-filters-header button { padding:5px; color:var(--muted) }
+.search-filter-field { display:grid; gap:5px; font-size:13px; color:var(--muted) }
+.search-filters-footer { justify-content:flex-end }
+.topbar .search-filters-footer button { font-size:13px; color:var(--accent); padding:6px 8px }
+.search-filters-panel button:enabled:hover { background:color-mix(in srgb,var(--accent) 10%,transparent) }
+@media (prefers-reduced-motion:no-preference) {
+  .search-filters-panel { animation:search-filters-open .16s ease-out }
+  @keyframes search-filters-open {
+    from { opacity:0; transform:translateY(-4px) scale(.985) }
+  }
+}
+@media (max-width:960px) {
+  .search-filters { position:static }
+  .search-filters-panel { top:calc(50% + 24px); right:0; width:min(330px,100%) }
+}
+@media (max-width:410px) {
+  .search-filters-panel { grid-template-columns:minmax(0,1fr) }
+}

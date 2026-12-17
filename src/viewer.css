@@ -1,0 +1,93 @@
+dialog.sv {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(940px, 92vw);
+  height: min(750px, 88vh);
+  max-height: 95vh;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 25px 90px #12110e42;
+  overflow: hidden;
+}
+dialog.sv[open] { display: flex; flex-direction: column; animation: none }
+dialog.sv::backdrop { background: #191a1866; backdrop-filter: blur(7px) }
+.sv-bar, .sv-actions, .sv-zoom { display: flex; align-items: center; gap: 8px }
+.sv-bar, .sv-actions { flex: none; padding: 15px 22px }
+.sv-bar { gap: 20px; border-bottom: 1px solid var(--line) }
+.sv-bar h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0 auto 0 0; font: 25px/1.3 Georgia, serif; letter-spacing: -.6px }
+.sv small { color: var(--muted); font: 13px 'Segoe UI', sans-serif; flex: none }
+.sv-actions { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--line) }
+.sv button, .sv a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ink);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+.sv button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.sv button:disabled { opacity: .35; cursor: default }
+.sv button svg, .sv a svg { width: 18px; height: 18px }
+.sv .sv-remove { margin-right: auto; color: var(--muted) }
+.sv .sv-remove:hover, .sv-error { color: var(--accent) }
+.sv .sv-primary { background: var(--accent); color: #fffefa; padding-inline: 16px }
+.night .sv .sv-primary { color: #20211f }
+.sv .sv-primary:hover { background: var(--accent); filter: brightness(.94) }
+.sv-zoom { gap: 0; font-variant-numeric: tabular-nums }
+.sv-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--surface); overflow: hidden }
+.sv-stage, .sv-text { width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin }
+.sv-stage img { display: block; object-fit: contain; max-width: none; max-height: none; user-select: none }
+.sv-view iframe { display: block; width: 100%; height: 100%; border: 0 }
+.sv-file { display: grid; justify-items: center; gap: 15px; padding: 30px; text-align: center; overflow-wrap: anywhere }
+.sv-file svg { color: var(--muted) }
+.sv-color { height: 70% }
+.sv-text pre, .sv-view textarea {
+  margin: 0;
+  width: 100%;
+  padding: clamp(24px, 4vw, 58px);
+  color: var(--ink);
+  font: 18px/1.7 'Segoe UI', sans-serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  user-select: text;
+}
+.sv-view textarea { height: 100%; resize: none; border: 0; background: transparent; border-radius: 0; outline-offset: -2px }
+.sv-error { padding: 10px 22px; font-size: 14px }
+@media (max-width: 720px) {
+  .sv-bar, .sv-actions { padding: 9px; gap: 4px }
+  .sv button, .sv a { padding-inline: 8px; font-size: 13px }
+  .sv-bar h2 { font-size: 19px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sv::backdrop { animation: sv-dim .22s ease-out }
+  @keyframes sv-dim { from { opacity: 0 } }
+}
+dialog.sv:has(.site-preview) { width:min-content; height:fit-content; max-width:94vw }
+.sv:has(.site-preview) .sv-view { flex:0 1 auto }
+.site-preview { position:relative; min-width:min(340px,91vw); max-height:calc(94vh - 142px); overflow:hidden }
+.site-hero,.site-hero>img,.site-hero .site-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.site-hero .site-art img,.site-hero .site-art svg { max-height:132px }
+.site-progress { position:absolute; bottom:0; inset-inline:0; height:3px; background:#ffffff25 }
+.site-progress::after { content:""; display:block; width:36%; height:100%; background:#ff8969 }
+.sv button.site-retry { position:absolute; right:14px; bottom:14px; background:#171717d9; color:white; border:1px solid #ffffff38; border-radius:50% }
+@media (prefers-reduced-motion:no-preference) {
+  .site-progress::after { animation:site-progress 1s ease-in-out infinite alternate }
+  .site-hero>img { animation:site-reveal .2s ease-out }
+  @keyframes site-progress { to { transform:translateX(178%) } }
+  @keyframes site-reveal { from { opacity:.3 } }
+}
+.sv:has(.site-preview) .sv-bar h2 { width:0; flex:1 }

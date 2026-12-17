@@ -1,0 +1,80 @@
+.cc-foot, .cc-meta {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cc-foot { min-height:75px; padding:15px 19px; color:var(--ink) }
+.cc-foot div { min-width:0; flex:1 }
+.cc-foot strong, .cc-foot small {
+  display:block;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cc-foot strong { font-size:16px; font-weight:600; letter-spacing:-.35px }
+.cc-foot small { font-size:13px; color:var(--muted); margin-top:4px }
+.cc-foot svg { width:19px; color:var(--muted); flex:none }
+.cc-meta { font-size:13px; font-weight:500; gap:8px }
+.cc-cover { display:flex; justify-content:center; align-items:center; position:relative; overflow:hidden }
+.cc-custom-cover { height:172px; background:var(--line) }
+.cc-custom-cover > div { width:100%; height:100%; pointer-events:none }
+.cc-file-with-cover { position:relative }
+.cc-file-with-cover > .sm-video:not(:has(.sm-error)) {
+  position:absolute; inset:0 0 auto; height:96px; visibility:hidden;
+}
+.cc-file-with-cover > .sm-audio { padding-top:12px; min-height:76px }
+.site-art { height:172px; color:white; background-image:linear-gradient(145deg,#ffffff16,#0001) }
+.site-art svg { height:49%; width:auto; aspect-ratio:1 }
+.site-art img { height:62%; aspect-ratio:1; object-fit:contain; padding:8px; border-radius:24%; background:#fffefb; box-shadow:0 8px 22px #0002 }
+.compact .site-art img { padding:4px }
+.site-art b { font:600 76px Georgia }
+.compact .site-art b { font-size:40px }
+.cc-note { background:#ffedac; color:#3d3422; padding:22px 24px }
+.cc-lines { max-height:218px; overflow:hidden; overflow-wrap:anywhere; font-size:15px; line-height:1.45 }
+.cc-lines:has(input) { overflow-y:auto; scrollbar-width:thin }
+.cc-lines strong { display:block; font:normal 28px/1.2 Georgia,serif; letter-spacing:-.8px; padding-right:36px }
+.cc-lines strong + label { margin-top:15px }
+.cc-lines p, .cc-lines label { margin:9px 0 0; white-space:pre-wrap }
+.cc-lines label { display:flex; align-items:flex-start; gap:10px; cursor:pointer; padding:0; background:none; color:inherit; border:0 }
+.cc-lines input { flex:none; width:16px; height:16px; margin:3px 0 0; accent-color:#48412a; cursor:pointer }
+.cc-lines input:checked + span { text-decoration:line-through; opacity:.64 }
+.cc-lines input:focus-visible { outline:2px solid currentColor; outline-offset:-2px }
+.cc-note .cc-meta { color:#71603a; margin-top:22px }
+.cc-note time { margin-left:auto }
+.cc-swatch { background:white }
+.cc-swatch > div { display:flex; flex-direction:column; justify-content:space-between; min-height:143px; padding:21px 23px }
+.cc-swatch strong { font:500 35px "Segoe UI",sans-serif; letter-spacing:-1.45px }
+.cc-code { background:#272829; color:#cececa; padding:20px 21px }
+.cc-code .cc-meta { white-space:nowrap; overflow:hidden; padding-right:44px }
+.cc-code svg { color:#91c3ff; flex:none }
+.cc-code pre {
+  font:14px/1.7 Consolas,monospace;
+  color:#eeeee8;
+  margin:20px 0 0;
+  max-height:190px;
+  background:transparent;
+  white-space:pre;
+  overflow:hidden;
+  tab-size:2;
+}
+.cc-file img { display:block; width:100%; max-height:320px; object-fit:cover }
+.cc-file .cc-foot { min-height:68px }
+.cc-file .cc-foot strong { font-size:15px }
+.cc-file .cc-foot:first-child { padding-right:62px; min-height:96px }
+.night .cc-note { background:#4d4326; color:#fff0bf }
+.night .cc-note .cc-meta { color:#d4c596 }
+.compact .cc-foot { padding:10px 13px; min-height:54px; gap:8px }
+.compact .cc-foot strong, .compact .cc-lines { font-size:13px }
+.compact .cc-foot small { font-size:11px }
+.compact .cc-cover { height:78px; overflow:hidden }
+.compact .cc-file .cc-custom-cover { height:96px }
+.compact .cc-file img, .compact .cc-file video { height:96px; object-fit:cover }
+.compact .cc-note, .compact .cc-code, .compact .cc-swatch > div { padding:14px }
+.compact .cc-swatch > div { min-height:100px }
+.compact .cc-swatch strong { font-size:24px }
+.compact .cc-code pre { font-size:12px; margin-top:12px; max-height:82px }
+.compact .cc-lines { max-height:128px }
+.compact .cc-lines strong { font-size:20px }
+.compact .cc-note .cc-meta { margin-top:12px; font-size:11px }
+
+.cc-cover:has(>img[loading="lazy"]) { height:172px }

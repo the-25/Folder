@@ -1,0 +1,19 @@
+.sheet-preview {
+  display:flex; flex-direction:column; min-width:0; width:100%; height:100%;
+  --sheet-head:color-mix(in srgb,var(--paper) 91%, #399970);
+  --sheet-ink:color-mix(in srgb,var(--ink) 43%, #249364);
+}
+.sheet-grid { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin }
+.sheet-grid:focus-visible { outline-offset:-2px }
+.sheet-grid table { border-spacing:0; min-width:100%; font:14px/1.5 'Segoe UI',sans-serif; font-variant-numeric:tabular-nums }
+.sheet-grid :is(td,th) { padding:7px 13px; border-right:1px solid var(--line); border-bottom:1px solid var(--line) }
+.sheet-grid th { position:sticky; left:0; background:var(--sheet-head); color:var(--sheet-ink); font-size:12px; font-weight:600; min-width:48px }
+.sheet-grid thead th { top:0; left:auto; z-index:1 }
+.sheet-grid thead th:first-child { left:0; z-index:2 }
+.sheet-grid td { min-width:112px; max-width:360px; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; vertical-align:top }
+.sheet-grid tr:hover td { background:color-mix(in srgb,var(--sheet-head) 50%, transparent) }
+.sheet-footer { flex:none; display:flex; align-items:center; gap:10px; background:var(--paper); border-top:1px solid var(--line); padding:6px 12px }
+.sheet-footer>div { display:flex; gap:3px; overflow:auto; scrollbar-width:thin }
+.sheet-footer button { height:32px; flex:none; white-space:nowrap; font-size:13px }
+.sheet-footer button[aria-pressed=true] { background:var(--sheet-head); color:var(--sheet-ink); font-weight:600 }
+.sheet-footer small { margin-left:auto }

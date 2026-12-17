@@ -1,0 +1,169 @@
+.file-cover {
+  --file-ink: color-mix(in srgb, var(--file-tint) 74%, #141524);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 178px;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--file-tint) 26%, #fffdf8);
+  background-image: radial-gradient(ellipse at 34% 12%, #ffffff57, transparent 76%);
+}
+
+.night .file-cover {
+  background-color: color-mix(in srgb, var(--file-tint) 38%, #191b21);
+  background-image: radial-gradient(ellipse at 34% 12%, #ffffff1a, transparent 76%);
+}
+
+.file-cover-stack {
+  --fold: 26px;
+  --page-radius: 9px;
+  width: 98px;
+  height: 120px;
+  position: relative;
+  left: 5px;
+  color: var(--file-ink);
+}
+
+.file-cover-stack::before {
+  content: "";
+  position: absolute;
+  inset: 4px 2px 0 1px;
+  border-radius: var(--page-radius);
+  background: color-mix(in srgb, var(--file-tint) 48%, white);
+  box-shadow: 0 4px 6px #1614231d, 0 11px 16px #16142315;
+  transform: translate(-8px, -2px) rotate(-12deg);
+}
+
+.file-cover-page {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--page-radius);
+  background: linear-gradient(148deg, white 45%, #f5f4f1);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+
+.file-cover-page::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--fold);
+  height: var(--fold);
+  background: color-mix(in srgb, var(--file-tint) 22%, white);
+  border-radius: 0 0 0 7px;
+  box-shadow: 0 2px 3px #28283816;
+}
+
+.file-cover-page svg {
+  width: 70px;
+  height: 70px;
+  position: absolute;
+  left: 14px;
+  top: 18px;
+}
+
+.file-cover-page svg.lucide {
+  width: 50px;
+  height: 50px;
+  left: 24px;
+  top: 31px;
+}
+
+.file-cover-badge {
+  position: absolute;
+  bottom: 2px;
+  left: -19px;
+  background: color-mix(in srgb, var(--file-tint) 62%, #141524);
+  background: oklch(from var(--file-tint) min(l, .53) c h);
+  color: white;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font: 750 15px/1.1 "Segoe UI", sans-serif;
+  letter-spacing: .6px;
+  box-shadow: inset 0 1px 1px #ffffff2b, 0 3px 5px #191b2126;
+}
+
+.compact .file-cover { height: 99px }
+.compact .file-cover-stack {
+  --fold: 16px;
+  --page-radius: 6px;
+  width: 62px;
+  height: 75px;
+  left: 2px;
+}
+.compact .file-cover-stack::before { transform: translate(-5px, -1px) rotate(-12deg) }
+.compact .file-cover-page svg { width: 44px; height: 44px; left: 9px; top: 10px }
+.compact .file-cover-page svg.lucide { width: 32px; height: 32px; left: 15px; top: 18px }
+.compact .file-cover-badge {
+  left: -12px;
+  bottom: 1px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+
+.zip-attachments {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.zip-attachments li {
+  position: absolute;
+  left: 10px;
+  top: 17%;
+  display: flex;
+  max-width: min(43%, 170px);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px #191b212e;
+  font: 650 12px/1.25 "Segoe UI", sans-serif;
+  visibility: hidden;
+  opacity: 0;
+  translate: 36px 8px;
+  transition: translate .24s ease, opacity .19s ease, visibility 0s .24s;
+}
+
+.zip-attachments li:nth-child(2) {
+  left: auto;
+  right: 10px;
+  top: 44%;
+  translate: -36px 0;
+}
+
+.zip-attachments li:nth-child(3) {
+  top: auto;
+  bottom: 11%;
+  translate: 36px -8px;
+}
+
+.zip-attachments bdi { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.zip-attachments span { flex: none; color: var(--muted) }
+
+.board:not(.dragging) .board-card:not(.lifted, .landing):is(:hover, :focus-within) .zip-attachments li {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition-delay: 0s;
+  @starting-style {
+    opacity: 0;
+    translate: 36px 5px;
+  }
+}
+
+.board:not(.dragging) .board-card:not(.lifted, .landing):is(:hover, :focus-within) .zip-attachments li:nth-child(2) {
+  @starting-style { translate: -36px 0 }
+}
+
+.compact .zip-attachments li { padding: 4px 6px; font-size: 11px }
+
+@media (prefers-reduced-motion: reduce) {
+  .zip-attachments li { transition: none }
+}

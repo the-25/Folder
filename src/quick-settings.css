@@ -1,0 +1,35 @@
+.prefs .quick-settings {
+  border-block:1px solid var(--line);
+  margin-top:16px;
+  padding:12px 0;
+}
+.quick-settings .qs-top, .quick-settings .qs-keys { display:flex; align-items:center; gap:4px }
+.quick-settings .qs-top { justify-content:space-between; margin-bottom:8px }
+.quick-settings .qs-top strong { font-weight:600; font-size:16px }
+.quick-settings .qs-top button { color:var(--accent); font-weight:600; font-size:13px; padding:5px 2px; gap:3px }
+.quick-settings .qs-keys button { padding:6px; height:36px; color:var(--muted) }
+.quick-settings .qs-keys button:enabled:hover,.quick-settings .qs-look:hover { color:var(--accent); background:color-mix(in srgb,var(--ink) 6%,transparent) }
+.quick-settings .qs-keys .qs-key {
+  flex:1; min-width:0; height:auto; min-height:38px; justify-content:flex-start;
+  gap:4px; font-size:13px; flex-wrap:wrap;
+  border:1px solid var(--line); background:color-mix(in srgb,var(--paper) 76%,transparent)
+}
+.qs-key svg { margin-inline:3px 4px }
+.qs-key kbd {
+  font:500 12px/1.35 'Segoe UI',sans-serif; color:var(--ink); padding:2px 5px;
+  border:1px solid var(--line); border-radius:5px; background:var(--surface); box-shadow:0 1px 1px #0001
+}
+.quick-settings .qs-key[data-warning=true] { border-color:var(--accent) }
+.quick-settings small { display:flex; align-items:baseline; gap:6px; margin-top:7px; line-height:1.4; color:var(--muted) }
+.quick-settings .qs-warning { color:var(--accent) }
+.qs-warning svg { flex:none; align-self:start; margin-top:2px }
+.prefs .quick-settings label { margin:12px 0 }
+.quick-settings button[role=switch] { width:42px; height:24px; border-radius:15px; padding:3px; justify-content:flex-start; background:color-mix(in srgb,var(--ink) 35%,var(--surface)) }
+.quick-settings button[role=switch]::before { content:''; width:18px; height:18px; border-radius:50%; background:white; box-shadow:0 1px 4px #0002 }
+.quick-settings button[aria-checked=true] { background:var(--accent) }
+.quick-settings button[aria-checked=true]::before { transform:translateX(18px) }
+@media(prefers-reduced-motion:no-preference) {
+  .quick-settings button[role=switch] { transition:background-color .2s }
+  .quick-settings button[role=switch]::before { transition:transform .22s cubic-bezier(.2,.8,.2,1) }
+}
+.prefs .quick-settings .qs-look { width:100%; padding:9px 12px; justify-content:space-between; background:color-mix(in srgb,var(--ink) 6%,transparent) }
