@@ -2,59 +2,64 @@
   <img src="src-tauri/icons/icon.png" width="104" alt="">
 </p>
 <h1 align="center">Folder</h1>
-<p align="center">Личная библиотека для ссылок, заметок, кода и файлов.<br>Сохраните находку сейчас. Разложите по коллекциям позже.</p>
+<p align="center">A local library for links, notes, code, and files.<br>Save something now. Sort it into a collection later.</p>
 <p align="center">
-  <a href="https://github.com/the-25/Folder/releases/latest/download/Folder.exe"><strong>Скачать для Windows x64</strong></a>
-  · <a href="#quick">Quick в действии</a>
-  · <a href="https://github.com/the-25/Folder/releases">Все версии</a>
+  <a href="https://github.com/the-25/Folder/releases/latest/download/Folder.exe"><strong>Download for Windows x64</strong></a>
+  · <a href="#quick">See Quick in action</a>
+  · <a href="https://github.com/the-25/Folder/releases">All releases</a>
+  · <a href="README.ru.md">Русский</a>
 </p>
 
-![Библиотека Folder с фотографией, списком вещей, кодом и планом похода](docs/board.png)
+![A Folder library with a mountain photo, a packing checklist, a code snippet, and a hiking plan](docs/board-en.png)
 
 ## Quick
 
-Во время работы нажмите **Ctrl + Shift + Пробел** или выберите **Настройки → Открыть Quick**. Вставьте текст и нажмите **Enter**. Сохранённая заметка появится в недавних материалах. Нажмите на неё, чтобы открыть в библиотеке.
+Press **Ctrl + Shift + Space** while Folder is running, even when you’re working in another app. Paste a link or type a note, then press **Enter**. Your new item appears in the recent list. Select it to open it in your library.
 
-![Через Quick добавляем напоминание о штативе и возвращаемся в библиотеку](docs/quick.gif)
+![Saving a reminder to pack a tripod in Quick and returning to the library](docs/quick-en.gif)
 
-| Действие | Клавиши |
+| Action | Shortcut |
 | --- | --- |
-| Вызвать Quick, пока Folder запущен | Ctrl + Shift + Пробел |
-| Сохранить в Quick | Enter |
-| Перенести строку | Shift + Enter |
-| Скрыть Quick и оставить черновик до следующего вызова в этой сессии | Esc |
-| Найти материал в библиотеке | Ctrl + K |
-| Добавить материал в библиотеку | Ctrl + N |
+| Open Quick | Ctrl + Shift + Space |
+| Save in Quick | Enter |
+| Start a new line | Shift + Enter |
+| Hide Quick and keep your draft until you quit Folder | Esc |
+| Search the library | Ctrl + K |
+| Add an item in the library | Ctrl + N |
 
-Сочетание для Quick можно изменить или отключить в настройках. Там же можно скрыть недавние материалы и отдельно настроить оформление обоих окон.
+In **Settings**, you can open Quick, change or disable its shortcut, and hide recent items. The library and Quick each have their own appearance settings.
 
-## Что можно сохранить
+## What you can save
 
-- **Ссылки, код и цвета.** Вставьте содержимое в окно библиотеки. Folder подберёт вид карточки и сохранит исходный текст.
-- **Заметки и списки.** Соберите план поездки и отмечайте выполненные пункты прямо на карточке.
-- **Файлы и папки.** Перетащите их в библиотеку. Папки упаковываются в ZIP. Для изображений, видео, аудио и ряда документов есть встроенный просмотр.
+- **Links, code, and colors.** Paste directly into the library. Folder chooses a card layout and keeps the original text.
+- **Notes and checklists.** Plan a trip and check off tasks right on the card.
+- **Files and folders.** Drag them into the library. Folder stores directories as ZIP archives and can preview images, video, audio, and several document formats.
 
-Ищите по тексту, фильтруйте по типу, добавляйте в избранное или перетаскивайте карточки в коллекции. Удалённые материалы можно восстановить из корзины.
+Search by text, filter by type, mark favorites, or drag cards into collections. You can restore deleted items from the trash.
 
-## Запуск на Windows
+## Get started on Windows
 
-1. Скачайте [Folder.exe](https://github.com/the-25/Folder/releases/latest/download/Folder.exe) и положите в отдельную папку, в которую можно записывать файлы.
-2. Запустите приложение. Для интерфейса нужен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Сборка не подписана, Windows может показать предупреждение.
-3. При обновлении закройте приложение и замените только EXE. Сохраните соседнюю папку `app-data`.
+1. Download [Folder.exe](https://github.com/the-25/Folder/releases/latest/download/Folder.exe) and put it in a dedicated folder you can write to.
+2. Run the app. It requires the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Windows may show a warning because the executable is unsigned.
+3. To update, quit Folder and replace only the executable. Keep the adjacent `app-data` directory.
 
-Библиотека хранится локально в IndexedDB, настройки интерфейса — в localStorage. Облачной синхронизации нет. Для оформления ссылок приложение может автоматически загружать главную страницу домена, значок и изображение по HTTPS. Путь и параметры сохранённой ссылки для этого не используются. Сама ссылка открывается в браузере по вашему действию.
+## Your data
+
+Folder stores your library locally in IndexedDB and interface preferences in localStorage. There’s no cloud sync. To generate link previews, Folder may automatically fetch a site’s homepage, icon, and preview image over HTTPS. These requests omit the saved URL’s path and query parameters. The full link opens in your browser only when you choose to open it.
 
 <details>
-<summary><strong>Сборка из исходников</strong></summary>
+<summary><strong>Build from source</strong></summary>
 
-Используются React, TypeScript, Vite и Tauri 2. Для Windows нужны Node.js 22.12+ с npm, Rust 1.92+ с Cargo, MSVC Build Tools, Windows SDK и WebView2.
+Folder uses React, TypeScript, Vite, and Tauri 2. On Windows, install Node.js 22.12+ with npm, Rust 1.92+ with Cargo, MSVC Build Tools, the Windows SDK, and WebView2.
+
+Run the development app from the repository root.
 
 ```sh
 npm ci
 npm run tauri -- dev
 ```
 
-Сборка интерфейса, проверка Rust и сборка приложения без установщика
+Build the frontend, run the Rust tests, and compile the desktop app without an installer.
 
 ```sh
 npm run build
@@ -62,8 +67,8 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri -- build --no-bundle
 ```
 
-Для переносимой версии v0.1.0 при сборке использовалась настройка Tauri `app.appDirectoriesOverride` со значением `./app-data`. В обычной сборке из исходников используется каталог данных приложения по умолчанию. Внутренний идентификатор `app.stash.desktop` сохранён для совместимости с ранними версиями.
+The portable v0.1.0 release sets Tauri’s `app.appDirectoriesOverride` to `./app-data`. A standard source build uses the default application data directory. The internal identifier `app.stash.desktop` preserves compatibility with earlier builds.
 
 </details>
 
-<sub>Иконки интерфейса — <a href="https://lucide.dev/">Lucide</a> и <a href="https://simpleicons.org/">Simple Icons</a>. Горный пейзаж — <a href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">Unsplash</a>.</sub>
+<sub>Interface icons by <a href="https://lucide.dev/">Lucide</a> and <a href="https://simpleicons.org/">Simple Icons</a>. Mountain photo from <a href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b">Unsplash</a>.</sub>
